@@ -35,10 +35,10 @@ Crossfall crosses a classic crossword with a falling-block well. Every answer yo
 When the stack climbs too high, a rush begins: find the hidden word in the well before the clock runs out. Win and the top of the well clears. Miss and a junk row rises from the bottom.
 
 NINE CATEGORIES
-Swipe through game cards: Sports, Biblical, Psychology, Books, Music, Arcade, Kitchen, Night Sky and Language. Night Sky is stars, philosophy and the sacred: where we come from and what we've wondered at. 70 or more puzzles in each, with stars to collect.
+Swipe through game cards: Sports, Biblical, Psychology, Books, Music, Arcade, Kitchen, Night Sky and Language. Night Sky is stars, philosophy and the sacred: where we come from and what we've wondered at. 70 or more puzzles in each, 600+ in all, with stars to collect.
 
 START FREE
-Tell us your name and how you're feeling, then pick 3 free categories with 6 puzzles each. The Daily puzzle is free for everyone, every day. Crossfall Pro unlocks all 9 categories and all 180 puzzles with a single one-time purchase. No subscription.
+Tell us your name and how you're feeling, then pick 3 free categories with 6 puzzles each. The Daily puzzle is free for everyone, every day. Crossfall Pro unlocks all 9 categories and all 600+ puzzles with a single one-time purchase. No subscription.
 
 PUZZLES THAT MEET YOU WHERE YOU ARE
 Biblical, Psychology and Books begin with a short five-question check-in. Your answers choose the words, verses and quotes, built around what you need today: peace, hope, strength, rest, courage or gratitude. Your answers never leave your phone.
@@ -143,3 +143,6 @@ First launch: a 3-question welcome (name, mood, 3 free categories), then a one-m
 | Review notes | Opens from a locked category, puzzle 7+, or Menu › Go Pro. |
 
 Created in App Store Connect on 12 Oct 2026 (Apple ID 6822074048): $4.99, 175 countries, review screenshot and notes added. The Paid Apps agreement is active. Submit the purchase together with the app version.
+
+## Submission log
+- 3 Dec 2026: cancelled the approved-but-unreleased 1.1 (build 17), switched 1.1 to **build 21**, updated the description (nine categories, no Bay City, 600+ puzzles) and **submitted to App Review**. Release is manual. China mainland was removed from availability (174 countries) because Apple now requires a China Security Assessment and an AIGC filing before any submission there, and paid games in China also need a government approval number.

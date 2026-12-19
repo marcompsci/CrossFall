@@ -165,7 +165,7 @@ Scope: everything since 12 Nov. Profile card redesign (colour, motto, favourite 
 | 8.2 | Privacy policy vs the code | 5.1.1(i) | Walked every new `stats.*` key. The motto, favourite words, play time and the slow-words list weren't named in `PRIVACY.md`. They never leave the device, so the App Privacy label is unaffected, but the policy has to be complete. | LOW | **Fixed.** Policy updated (19 Dec). New gate check: typed or profile data in the code must be named in the policy. Fails when "motto" is removed (negative test run). |
 | 8.3 | Home Screen quick actions | 2.5 / security | The shortcut type is whitelisted (`daily`, `quick`, `groups`) before `evaluateJavaScript`; a cold launch defers until the page has loaded. No data, no network. | — | OK. |
 | 8.4 | Release gate coverage | process ("no skipped check shown as passed") | The 4,000-character check found blocks only when the code fence came straight after the heading. **What to Test** has a sentence in between, so it was silently left out (43 checks today vs 44 on 12 Nov). | MEDIUM (process) | **Fixed.** Every numbered section's block is checked, and a new check fails if any of the three pasteable blocks is missing. Negative test run. |
-| 8.5 | GitHub CI | process | **CI has failed on every push since 20 Nov 2026**, including the commits for builds 20 and 21. The only failing check in each run was t15 "98 then hold": it waited a fixed 4.2 s for four chained 1 s timers, and the slower runner drifted past that. The app's behaviour is correct, and the same suite passed locally each time. Still, builds 20 and 21 went out without green CI, which the checklist didn't flag. | MEDIUM (process) | **Fixed:** the test now waits for the cue (max 8 s). CI result for this commit: see the checklist "Last run" row. |
+| 8.5 | GitHub CI | process | **CI has failed on every push since 20 Nov 2026**, including the commits for builds 20 and 21. The only failing check in each run was t15 "98 then hold": it waited a fixed 4.2 s for four chained 1 s timers, and the slower runner drifted past that. The app's behaviour is correct, and the same suite passed locally each time. Still, builds 20 and 21 went out without green CI, which the checklist didn't flag. | MEDIUM (process) | **Fixed:** the test now waits for the cue (max 8 s). CI green again on 3bd9027 (run 50517689872). |
 | 8.6 | What to Test text | 2.3 / TestFlight | Still described build 17. | LOW | **Fixed.** Rewritten for build 21 in plain text (App Store Connect rejects "☰"). 1,338 characters. |
 | 8.7 | App Review notes | 2.3.1 | Still accurate for build 21 (3,948 characters, within the limit). Snow Days is named; Harvest Season has ended and is shown only on its dates, so there's no dead end. | — | OK, unchanged. |
 | 8.8 | Purchases | 3.1.1 | Pro is still the only IAP product (gate). Sparks, stickers, XP and Perfect rewards are earned only. No external purchase links. | — | OK. |
@@ -185,7 +185,7 @@ No BLOCKER findings in the code.
 | `scripts/release_gate.py --smoke` (after fixes) | **46 checks: 46 pass, 0 fail, 0 warn, 0 skipped** (43 before the fixes; +3 new checks) |
 | `tests/run_all.sh` | qdsim 1,500/1,500 · t8 47/47 · t9 13/13 · t10 29/29 · t11n 25/25 · t12 31/31 · t13 37/37 · t14 30/30 · t15 38/38 · t16 30/30 · t17 41/41 · t18 35/35 · t19 35/35 · t20 32/32 · t21 27/27 · t22 25/25 · a11y 48 screens × 2, 0 serious/critical. **ALL TESTS PASS** |
 | GitHub Actions before this audit | **Failing since 20 Nov** (t15 timing only; Xcode simulator build passing). Last green: run 44691741866, 20 Nov |
-| GitHub Actions for this commit | See `docs/testflight-release-checklist.md`, "Last run" |
+| GitHub Actions, commit 3bd9027 ([run 50517689872](https://github.com/marcompsci/CrossFall/actions/runs/50517689872)) | **Static + smoke + run_all: pass. Xcode Release simulator build: pass.** First green run since 20 Nov |
 | Signed archive / upload / submission | **Not run.** Not authorized in this audit |
 | App Review status of 1.1 (21) | **Unknown.** App Store Connect was signed out, and I didn't sign in. Check App Store Connect › Crossfall › iOS 1.1 |
 | Real-device play-test of phases 248–267 | **Not run.** The phone has a debug build with phases through 247 |
@@ -198,7 +198,7 @@ No BLOCKER findings in the code.
 2. Check the App Review result for 1.1 (21). If it's approved, it waits for Omari's manual release.
 3. Paste the new **What to Test** (section 2 of `app-review-notes.md`) into TestFlight for build 21.
 4. Real-device play-test on iPhone and iPad of the build-21 features (notes, Unscramble tap tiles, profile card, quick actions, Quick Daily widget).
-5. Confirm CI is green for this commit before the next upload, and don't upload while it's red.
+5. Keep CI green: it passed again on 3bd9027. Don't upload while it's red.
 6. Recommended, still open: a dedicated support email instead of GitHub issues only.
 
 App Review decides; nothing here guarantees approval.

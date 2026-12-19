@@ -21,7 +21,7 @@ Two parts: how Omari sets up external testing in App Store Connect, and what tes
 ### 2. External group
 
 1. **TestFlight › External Testing › ➕ (Add Group)**, name it (for example "Beta").
-2. In the group, **Builds › ➕**, choose the build (1.1 (17) or newer).
+2. In the group, **Builds › ➕**, choose the build (1.1 (21) is the newest uploaded, 21 Nov 2026).
 3. Paste **What to Test** from `app-review-notes.md` §2.
 4. Tap **Submit for Review**. When asked about export compliance, the build already answers "No" (no non-exempt encryption).
 
@@ -69,7 +69,9 @@ If the link says "This beta isn't accepting any new testers", the limit is reach
 - Your progress stays on your device. TestFlight builds expire after 90 days; install the next one before then.
 - Game Center is optional. Sign in through iOS Settings › Game Center to see rankings.
 - Location is optional and approximate, used once for the Sports "hometown" feature.
-- Seasonal packs only appear on their dates: Harvest Season 3–30 November, Snow Days all of December.
+- Seasonal packs only appear on their dates: Spooky Season 15 Oct–2 Nov, Harvest Season 3–30 November, Snow Days all of December. Wrapped (your year) shows 1 Dec–15 Jan.
+- Notes you add to puzzles and your profile motto stay on your device. Delete notes any time in Menu › My notes.
+- Long-press the Crossfall icon for shortcuts: Today's Daily, Quick Daily and Groups.
 - CPU rivals (Pip, Rook, Vex) are computer players, not real people.
 
 ### Quick Daily widget (iOS 17 or later)
@@ -84,7 +86,7 @@ It's a new puzzle every day. On iOS 16 you'll only see the regular streak widget
 
 ### What we'd like you to try
 
-See **What to Test** in the TestFlight app for this build. Most useful: a few full games, the Daily, Word Trail, and anything that felt confusing, slow or broken.
+See **What to Test** in the TestFlight app for this build. Most useful: a few full games, the Daily, Unscramble, puzzle notes, the profile card, and anything that felt confusing, slow or broken.
 
 ### Sending feedback
 

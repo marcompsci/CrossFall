@@ -122,7 +122,9 @@ async def main():
         await pg.evaluate("document.getElementById('brGo').click()"); await pg.wait_for_timeout(100)
         br = await pg.evaluate("[document.getElementById('brCue').textContent,document.getElementById('brRing').className]")
         ck("98 take a breath guides you in", "Breathe in" in br[0] and "in" in br[1], br)
-        await pg.wait_for_timeout(4200)
+        # The inhale is four chained 1 s timers; a slow CI runner drifts past a fixed 4.2 s wait, so wait for the cue (max 8 s).
+        try: await pg.wait_for_function("document.getElementById('brCue').textContent.includes('Hold')", timeout=8000)
+        except Exception: pass
         ck("98 then hold", "Hold" in await pg.evaluate("document.getElementById('brCue').textContent"))
         await pg.evaluate("document.getElementById('evDone').click()")
         # drawer items

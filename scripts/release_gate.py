@@ -127,6 +127,11 @@ topics = {"location": r"[Ll]ocation", "Game Center": r"Game Center", "journal": 
           "purchases": r"[Pp]urchase", "tracking statement": r"tracking", "contact": r"## Contact"}
 miss = [k for k, rx in topics.items() if not re.search(rx, pol)]
 res("PASS" if not miss else "FAIL", "privacy policy covers location, Game Center, journal, notifications, purchases, contact", ", ".join(miss))
+# Free text the player types and keeps on the device must be named in the policy (added 19 Dec 2026).
+typed = {"motto": ("stats.motto", r"motto"), "puzzle notes": ("stats.notes", r"puzzle notes"),
+         "play time": ("stats.pt", r"play time"), "favourite words": ("stats.favW", r"favourite")}
+miss = [k for k, (code, rx) in typed.items() if code in WEB and not re.search(rx, pol, re.I)]
+res("PASS" if not miss else "FAIL", "privacy policy names on-device profile data (motto, puzzle notes, play time, favourite words)", ", ".join(miss) or "all named")
 res("PASS" if "PRIVACY.md" in INDEX and "SUPPORT.md" in INDEX else "FAIL", "privacy policy and support are linked inside the app")
 
 # 8. Secrets
@@ -152,8 +157,18 @@ res("PASS" if "@available(iOS 17.0, *)" in wsw and "if #available(iOSApplication
 prods = set(re.findall(r"com\.phoronomicstudios\.crossfall\.[a-z]+", WEB + SWIFT)) - {"com.phoronomicstudios.crossfall.widget"}
 res("PASS" if prods == {"com.phoronomicstudios.crossfall.pro"} else "FAIL", "the only in-app purchase is Crossfall Pro (sparks can't be bought)", ", ".join(sorted(prods)))
 notes = (ROOT / "docs/app-review-notes.md").read_text(encoding="utf-8")
-for name, blk in re.findall(r"## (\d\. [^\n]+)\n\n```\n(.*?)```", notes, re.S):
+# Every numbered section's first fenced block, even with a sentence between the heading and the block,
+# so a pasteable block can't silently drop out of this check (it happened to "What to Test" before 19 Dec).
+_secs = re.split(r"(?m)^## (?=\d\. )", notes)[1:]
+_blocks = [(s.split("\n", 1)[0], re.search(r"```\n(.*?)```", s, re.S)) for s in _secs]
+for name, m in _blocks:
+    if not m: continue
+    blk = m.group(1)
     res("PASS" if len(blk) <= 4000 else "FAIL", f"App Store Connect text fits 4,000 characters: {name.split('(')[0].strip()}", f"{len(blk)} chars")
+_want = {"1. Beta App Description", "2. What to Test", "3. App Review notes"}
+_got = {n.split("(")[0].strip() for n, m in _blocks if m}
+res("PASS" if _want <= _got else "FAIL", "review notes hold all three pasteable blocks (Beta description, What to Test, Review notes)",
+    ", ".join(sorted(_want - _got)) or "all found")
 wn = (ROOT / "docs/app-store/WHATS-NEW-1.1.md").read_text(encoding="utf-8").split("```")
 if len(wn) > 1: res("PASS" if len(wn[1].strip()) <= 4000 else "FAIL", "What's New fits 4,000 characters", f"{len(wn[1].strip())} chars")
 seasons = re.findall(r'const (?:HARVEST|SNOW|SPOOKY)=\{name:"([^"]+)"', WEB)

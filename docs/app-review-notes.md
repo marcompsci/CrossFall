@@ -14,22 +14,22 @@ Crossfall is a word game where crosswords fall. Solve a clue and your word drops
 
 ## 2. What to Test (TestFlight, per build)
 
-App Store Connect rejected the "☰" symbol here (HTTP 409 on save), so this block uses plain text only.
+App Store Connect rejected the "☰" symbol here (HTTP 409 on save), so this block uses plain text only. Refreshed 19 Dec 2026 for build 21.
 
 ```
-Build 17 - thanks for testing! Please try:
+Build 21 - thanks for testing! Please try:
 
-1. First launch: the welcome questions, the one-minute tour, then the simpler "Start here" home for your first three games.
-2. Play one puzzle start to finish (Play > any category). Tell us if the falling pieces feel too fast or slow. Rate it on the result screen.
-3. Today's Puzzles on the home screen: the Daily, the Mini, Chunks, Ladder and the new Cipher.
-4. Menu > Word Trail: clear the first two stops.
-5. Power-ups (Freeze, Bomb, Sweep and the new Rewind) under the drop buttons, and the Fever bar under the target.
-6. Menu > Rush Gym, My records, Achievements, Insights and Word of the day. Try Surprise me on the home screen.
-7. Menu > CPU rivals & Rival Cup: race Rook, then replay that puzzle to race your own best.
-8. Add the Quick Daily widget (large) to your Home Screen and play it there: clues first, then the well.
-9. Menu > Harvest Season (to 30 November) or Snow Days (December).
-10. Settings (Aa): Privacy policy and Help & support links open in Safari.
-11. Rankings tab, signed in and signed out of Game Center.
+1. Play one puzzle start to finish (Play > any category). Does the drop feel like Tetris: smooth moves, rotate, hard drop, line clears?
+2. Today's Puzzles on the home screen: the Daily, the Mini, Chunks, Ladder and Cipher. Missed yesterday's Daily? Play it from Play.
+3. Menu > Unscramble (tap the letter tiles) and Find a puzzle (category chips at the top).
+4. Finish a puzzle with no mistakes for a Perfect, then check Your day on the home screen.
+5. On any result screen, add a note to the puzzle. Then Menu > My notes: edit and delete it.
+6. Profile: pick a card colour, add a motto and a favourite word. Does it look right in light and dark mode?
+7. Snow Days (December) in the Menu, and Wrapped on the home screen (1 Dec - 15 Jan).
+8. Add the Quick Daily widget (large) on iOS 17+ and play it on your Home Screen.
+9. Long-press the app icon: Today's Daily, Quick Daily and Groups should open straight there.
+10. Settings: Privacy policy and Help & support open in Safari. Try Bigger text and Reduce motion.
+11. Rankings, signed in and signed out of Game Center.
 12. Go Pro and Restore purchase (TestFlight purchases are free and not charged).
 
 Send feedback with a screenshot: take a screenshot in the app and tap Share Beta Feedback, or open TestFlight > Crossfall > Send Beta Feedback.
@@ -83,7 +83,7 @@ No ads, analytics, tracking or third-party SDKs. The app makes no network reques
 
 ## 4. What's New in This Version (App Store 1.1)
 
-Use the block in [`app-store/WHATS-NEW-1.1.md`](app-store/WHATS-NEW-1.1.md). It's been updated for build 17.
+Use the block in [`app-store/WHATS-NEW-1.1.md`](app-store/WHATS-NEW-1.1.md). It was updated for build 21 (submitted with 1.1 on 3 Dec 2026).
 
 ## 5. Reviewer navigation, quick reference
 

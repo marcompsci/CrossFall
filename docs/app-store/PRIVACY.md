@@ -1,6 +1,6 @@
 # Crossfall Privacy Policy
 
-_Last updated: 21 November 2026_
+_Last updated: 19 December 2026_
 
 Crossfall is made by Omari Bell (Phoronomic Studios). This policy covers the Crossfall app for iPhone and iPad and its home-screen widget.
 
@@ -17,6 +17,8 @@ Crossfall saves these in the app's own storage on your iPhone or iPad. They are 
 
 - Stars, scores, stats, streaks, achievements, settings and your nickname
 - Your answers to the optional check-in questions in the Biblical, Psychology and Books categories (they only choose which words appear)
+- **Your profile card:** the optional motto you type (up to 40 characters), card colour, words you mark as favourites, stickers, and your total play time
+- Words that took you a long time to find (shown as "Words that gave you trouble" so you can practise them), Perfect puzzle counts and your daily checklist ("Your day")
 - **Your puzzle notes:** short notes you add to puzzles from their results (☰ › My notes, where you can delete them).
 - **Your journal:** reflection notes, mood check-ins and saved quotes. You can delete single entries, or everything at once (☰ › My journal › Delete all)
 - Words you've solved (Word book, Review my words) and Word Trail, Ladder, Cipher, Rush Gym and Marathon progress

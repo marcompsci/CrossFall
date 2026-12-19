@@ -16,6 +16,9 @@ Everything Crossfall stores lives on the device. There is no Crossfall server.
 | Widget snapshot (streak, level, weekly progress) | App-group `UserDefaults` | No | No | Delete the app |
 | Quick Daily widget state (today's letters, well, score, widget streak) | App-group `UserDefaults` (`qd.state.v1`, `qd.streak`, `qd.lastDone`) | No | No | Replaced each day; delete the app |
 | Game history, speed and accuracy, records, medals, ratings, loved puzzles, sparks, rival results, ghost runs | `localStorage` | No (records and cup results only if the player taps Share) | No | Delete the app |
+| Profile card: motto (≤40 chars, `<>` stripped), card colour, favourite words, stickers, play time | `localStorage` | No | No | Profile › edit; delete the app |
+| Puzzle notes (≤60 chars per puzzle, `<>` stripped) | `localStorage` (`stats.notes`) | No | No | Per note in Menu › My notes; delete the app |
+| Slow-to-find words ("Words that gave you trouble", max 40), Perfect count, Your day checklist, Daily Unscramble results | `localStorage` | No | No | Delete the app |
 | Backup code | Created only when the player taps Back up; contains all of the above | Only if the player shares it | No | Player controls it |
 | Game Center scores, achievements | Sent to **Apple** Game Center | Yes, to Apple | Yes, Game Center player | Apple account settings |
 | Purchase entitlement | Apple StoreKit | Apple | Apple Account | Apple |
@@ -80,6 +83,15 @@ No accounts exist, so Apple's in-app account deletion rule (5.1.1(v)) doesn't ap
 ## 8. Children
 
 Crossfall doesn't target children, isn't in the Kids category, and collects no personal data from anyone. Guideline 1.3 doesn't apply.
+
+## 8b. Re-check, 19 December 2026 (phases 48–267)
+
+- **New typed text** (puzzle notes, profile motto) is length-capped, stripped of `<>` on save and passed through `esc()` (escapes `& < > " '`) everywhere it's rendered: result screen, My notes, Find a puzzle rows, profile card and the input's `value` attribute. Code review of every render site; the smoke test's injection check still passes.
+- **Home Screen quick actions** (`CrossfallApp.swift`): the shortcut type is checked against a fixed list (`daily`, `quick`, `groups`) before it's sent into the web view, so nothing outside that list can reach `evaluateJavaScript`. No data is stored.
+- **Network**: still no `fetch`, `XMLHttpRequest`, `WebSocket` or `sendBeacon` in the bundle; the smoke test blocks and records every http(s) request: zero.
+- **Speech** (word read-aloud) uses the native `say` bridge (AVSpeechSynthesizer, on device).
+- **Policy gap fixed**: `PRIVACY.md` didn't name the motto, favourite words, play time or the slow-words list. Added (last updated 19 Dec 2026). New gate check fails if typed or profile data in the code isn't named in the policy.
+- App Privacy label: unchanged and still accurate (Coarse Location only, not linked, no tracking).
 
 ## 9. Open items
 

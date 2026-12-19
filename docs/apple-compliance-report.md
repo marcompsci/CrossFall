@@ -1,7 +1,7 @@
 # Crossfall — Apple App Review compliance report
 
 _Audit date: 16 October 2026 · Version 1.1, build 17 · Commit after bf4d28d_  
-_Re-audited 12 November 2026 after phases 18–47 and the Quick Daily widget: see section 7, which supersedes section 6._
+_Re-audited 12 November 2026 after phases 18–47 and the Quick Daily widget (section 7), and again 19 December 2026 after phases 48–267 and the 1.1 submission: see section 8, which supersedes sections 6 and 7._
 
 This report checks Crossfall against the App Review Guidelines and Apple's developer requirements as I understand them on the audit date. Apple's reviewers make the final decision, and nothing here guarantees approval of either TestFlight or the App Store.
 
@@ -151,3 +151,54 @@ The feature regression suites (`tests/t8.py`–`t11n.py`, `tests/qdsim.py`) and 
 5. Recommended: a dedicated support email instead of GitHub issues only.
 
 External TestFlight review is lighter than App Store review. Passing one doesn't guarantee the other, and neither is guaranteed.
+
+
+## 8. Re-audit, 19 December 2026 (phases 48–267, builds 18–21, 1.1 submission)
+
+Scope: everything since 12 Nov. Profile card redesign (colour, motto, favourite words, stickers, play time), puzzle notes, Unscramble (rush style and Daily Unscramble), Find a puzzle with category chips, Perfect puzzles, Your day checklist, weekend challenge, Wrapped, Snow Days, Home Screen quick actions (the only native change: `QuickActions` in `CrossfallApp.swift`), Tetris-style drop controls, the Night Sky category rewrite and Bay City's removal. Builds 18–21 were uploaded; 1.1 (21) was **submitted to App Review on 3 Dec 2026** with China mainland removed from availability. No build has been uploaded since, and none was uploaded or submitted in this audit.
+
+### Highest-risk areas checked first
+
+| # | Area | Guideline | What I checked | Sev. | Result |
+|---|---|---|---|---|---|
+| 8.1 | Typed text kept on the device: puzzle notes, profile motto | 1.2 / security | Every render site: result screen, My notes, Find rows, profile card, input `value`. Capped at 60 and 40 characters, `<>` stripped on save, and `esc()` (escapes `& < > " '`) on output. | — | OK. No injection path found. |
+| 8.2 | Privacy policy vs the code | 5.1.1(i) | Walked every new `stats.*` key. The motto, favourite words, play time and the slow-words list weren't named in `PRIVACY.md`. They never leave the device, so the App Privacy label is unaffected, but the policy has to be complete. | LOW | **Fixed.** Policy updated (19 Dec). New gate check: typed or profile data in the code must be named in the policy. Fails when "motto" is removed (negative test run). |
+| 8.3 | Home Screen quick actions | 2.5 / security | The shortcut type is whitelisted (`daily`, `quick`, `groups`) before `evaluateJavaScript`; a cold launch defers until the page has loaded. No data, no network. | — | OK. |
+| 8.4 | Release gate coverage | process ("no skipped check shown as passed") | The 4,000-character check found blocks only when the code fence came straight after the heading. **What to Test** has a sentence in between, so it was silently left out (43 checks today vs 44 on 12 Nov). | MEDIUM (process) | **Fixed.** Every numbered section's block is checked, and a new check fails if any of the three pasteable blocks is missing. Negative test run. |
+| 8.5 | GitHub CI | process | **CI has failed on every push since 20 Nov 2026**, including the commits for builds 20 and 21. The only failing check in each run was t15 "98 then hold": it waited a fixed 4.2 s for four chained 1 s timers, and the slower runner drifted past that. The app's behaviour is correct, and the same suite passed locally each time. Still, builds 20 and 21 went out without green CI, which the checklist didn't flag. | MEDIUM (process) | **Fixed:** the test now waits for the cue (max 8 s). CI result for this commit: see the checklist "Last run" row. |
+| 8.6 | What to Test text | 2.3 / TestFlight | Still described build 17. | LOW | **Fixed.** Rewritten for build 21 in plain text (App Store Connect rejects "☰"). 1,338 characters. |
+| 8.7 | App Review notes | 2.3.1 | Still accurate for build 21 (3,948 characters, within the limit). Snow Days is named; Harvest Season has ended and is shown only on its dates, so there's no dead end. | — | OK, unchanged. |
+| 8.8 | Purchases | 3.1.1 | Pro is still the only IAP product (gate). Sparks, stickers, XP and Perfect rewards are earned only. No external purchase links. | — | OK. |
+| 8.9 | Network, tracking, SDKs | 5.1.2 | No `fetch`/XHR/WebSocket/beacon in the bundle; the smoke test records zero http(s) requests. No analytics or identifiers. | — | OK. |
+| 8.10 | Wellness topics, Night Sky | 1.4.1 / 2.3 | The Night Sky rewrite uses philosophy, astronomy and spiritual vocabulary as word clues only; no health or religious claims. The journal still says "a game, not therapy" with 988. | — | OK. |
+| 8.11 | Accessibility | 4.0 (design) | axe-core WCAG 2 A/AA on 48 screens × light/dark. | — | 0 serious or critical. |
+| 8.12 | Age rating questionnaire | App Store Connect | App Store Connect shows a request for updated age-rating answers on new questions (e.g. location sharing, dating), **due 15 Jan 2027**. Crossfall has neither; the answers are "No" except existing Health/Wellness topics. | **HIGH if missed** | **Manual.** Omari answers in App Store Connect › App Information › Age Rating before 15 Jan. |
+| 8.13 | China mainland | 5 (legal) | Removed from availability on 3 Dec (174 countries). Without that, App Store Connect requires a security assessment and an AIGC declaration. The leftover "Missing info" items no longer block. | — | OK while China stays off. |
+| 8.14 | Moderation / UGC | 1.2 | Unchanged: codes are passed person to person, there's no server, and no moderation backend is claimed. Notes and motto are private and shown only on the player's own device. | — | N/A |
+
+No BLOCKER findings in the code.
+
+### Test results (real runs, 19 Dec 2026)
+
+| Run | Result |
+| --- | --- |
+| `scripts/release_gate.py --smoke` (after fixes) | **46 checks: 46 pass, 0 fail, 0 warn, 0 skipped** (43 before the fixes; +3 new checks) |
+| `tests/run_all.sh` | qdsim 1,500/1,500 · t8 47/47 · t9 13/13 · t10 29/29 · t11n 25/25 · t12 31/31 · t13 37/37 · t14 30/30 · t15 38/38 · t16 30/30 · t17 41/41 · t18 35/35 · t19 35/35 · t20 32/32 · t21 27/27 · t22 25/25 · a11y 48 screens × 2, 0 serious/critical. **ALL TESTS PASS** |
+| GitHub Actions before this audit | **Failing since 20 Nov** (t15 timing only; Xcode simulator build passing). Last green: run 44691741866, 20 Nov |
+| GitHub Actions for this commit | See `docs/testflight-release-checklist.md`, "Last run" |
+| Signed archive / upload / submission | **Not run.** Not authorized in this audit |
+| App Review status of 1.1 (21) | **Unknown.** App Store Connect was signed out, and I didn't sign in. Check App Store Connect › Crossfall › iOS 1.1 |
+| Real-device play-test of phases 248–267 | **Not run.** The phone has a debug build with phases through 247 |
+
+### Release-readiness result (19 Dec 2026)
+
+**CONDITIONAL.** All automated gates and the full regression and accessibility suites pass, and the fixes from this audit (policy completeness, gate coverage, the CI test flake, What to Test) are in. It isn't a PASS because these still need a person:
+
+1. **Age rating questionnaire update in App Store Connect before 15 Jan 2027** (most urgent).
+2. Check the App Review result for 1.1 (21). If it's approved, it waits for Omari's manual release.
+3. Paste the new **What to Test** (section 2 of `app-review-notes.md`) into TestFlight for build 21.
+4. Real-device play-test on iPhone and iPad of the build-21 features (notes, Unscramble tap tiles, profile card, quick actions, Quick Daily widget).
+5. Confirm CI is green for this commit before the next upload, and don't upload while it's red.
+6. Recommended, still open: a dedicated support email instead of GitHub issues only.
+
+App Review decides; nothing here guarantees approval.
